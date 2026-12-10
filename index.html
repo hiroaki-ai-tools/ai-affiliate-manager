@@ -42,7 +42,7 @@ header{padding:8px 0 14px}header .muted{font-size:12px;letter-spacing:.02em}head
 .command-panel{border:1px solid #365077;border-radius:12px;padding:14px;margin:14px 0;background:#111d30}
 .command-panel h3{margin:0 0 8px;font-size:15px}.command-grid{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:10px 0}.command-grid input,.command-grid select{min-width:0}.command-actions{display:flex;gap:8px;flex-wrap:wrap}.command-actions button{flex:1;min-width:130px}.recommendation-time{font-size:12px;color:#a6d4ff;margin-top:7px}.command-hint{line-height:1.55}
 @media(max-width:640px){.command-grid{grid-template-columns:1fr}.command-panel{padding:12px}}
-</style></head><body><div class="wrap"><header><div><div class="muted">副業の作業・原稿・実績を一元管理</div><h1>AI Affiliate Manager</h1></div><span class="pill">v1.8 自動連携・週次振り返り・URL取り込み対応</span></header><p class="note">クラウド同期はログイン後に利用できます。別端末で編集した後は「同期する」で最新データを取得してください。初回同期前にバックアップを保存し、同時編集は避けてください。</p><details class="cloud-disclosure" id="cloudDisclosure"><summary>☁ クラウド接続・ログイン <span class="cloud-summary-hint">タップして接続設定を表示</span></summary><div class="card" id="cloudPanel"><h2>クラウド接続・ログイン</h2><p class="muted" id="cloudStatus">未接続（ローカルモード）</p><div class="row"><input id="sbUrl" placeholder="Supabase Project URL (https://...supabase.co)"><input id="sbKey" type="password" placeholder="Publishable key / anon key"></div><p class="small muted">公開用キーのみ入力してください。service_role / secret key / データベースパスワードは絶対に入力しないでください。接続設定はこの端末に保存されます。</p><div class="row"><button id="connectCloud">接続設定を保存</button><input id="loginEmail" type="email" autocomplete="username" placeholder="アプリ用メールアドレス"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="アプリ用パスワード"></div><div class="row"><button id="loginCloud">ログインしてクラウドを読み込む</button><button id="syncCloud" class="alt" disabled>同期する</button><button id="logoutCloud" class="alt" disabled>ログアウト</button></div><p class="small muted">初回ログイン時、クラウドにデータが存在しない場合は空の状態で開始します。ローカルデータは自動アップロードされません。同期はログイン中の変更後に実行され、他端末での更新は「同期する」で取得します。</p></div></details><nav class="tabs"><button data-tab="home" class="active">今日の作業</button><button data-tab="drafts">原稿管理</button><button data-tab="results">実績</button><button data-tab="activity">投稿・運用</button><button data-tab="products">商品・分析</button><button data-tab="settings">データ管理</button></nav>
+</style></head><body><div class="wrap"><header><div><div class="muted">副業の作業・原稿・実績を一元管理</div><h1>AI Affiliate Manager</h1></div><span class="pill">v1.9 自動連携・週次振り返り・URL取り込み対応</span></header><p class="note">クラウド同期はログイン後に利用できます。別端末で編集した後は「同期する」で最新データを取得してください。初回同期前にバックアップを保存し、同時編集は避けてください。</p><details class="cloud-disclosure" id="cloudDisclosure"><summary>☁ クラウド接続・ログイン <span class="cloud-summary-hint">タップして接続設定を表示</span></summary><div class="card" id="cloudPanel"><h2>クラウド接続・ログイン</h2><p class="muted" id="cloudStatus">未接続（ローカルモード）</p><div class="row"><input id="sbUrl" placeholder="Supabase Project URL (https://...supabase.co)"><input id="sbKey" type="password" placeholder="Publishable key / anon key"></div><p class="small muted">公開用キーのみ入力してください。service_role / secret key / データベースパスワードは絶対に入力しないでください。接続設定はこの端末に保存されます。</p><div class="row"><button id="connectCloud">接続設定を保存</button><input id="loginEmail" type="email" autocomplete="username" placeholder="アプリ用メールアドレス"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="アプリ用パスワード"></div><div class="row"><button id="loginCloud">ログインしてクラウドを読み込む</button><button id="syncCloud" class="alt" disabled>同期する</button><button id="logoutCloud" class="alt" disabled>ログアウト</button></div><p class="small muted">初回ログイン時、クラウドにデータが存在しない場合は空の状態で開始します。ローカルデータは自動アップロードされません。同期はログイン中の変更後に実行され、他端末での更新は「同期する」で取得します。</p></div></details><nav class="tabs"><button data-tab="home" class="active">今日の作業</button><button data-tab="drafts">原稿管理</button><button data-tab="results">実績</button><button data-tab="activity">投稿・運用</button><button data-tab="products">商品・分析</button><button data-tab="settings">データ管理</button></nav>
 <section id="home"><div class="dashboard-hero"><div class="dashboard-kicker">副業ダッシュボード</div><h2>今日の作業</h2><div id="todayFocus" aria-live="polite"></div><div class="dashboard-summary" id="todayProgress"></div></div><div class="card recommendation-card" id="recommendationPanel"><h2>今日のおすすめ作業 <span class="tag">v1.3 修正版</span></h2><p class="muted small">登録済みのタスク・原稿・投稿履歴・商品台帳から提案します。外部サービスの最新実績は取得しません。</p><div class="command-panel"><h3>司令塔で決めた今日の方針（手動登録）</h3><p class="muted small command-hint">ChatGPTとの相談で決めた作業を入力すると、アプリの自動提案より優先します。自動連携ではありません。空欄のまま保存しないでください。</p><div class="command-grid"><input id="commandPrimary" maxlength="180" placeholder="最優先の1件（必須）"><select id="commandMinutes"><option value="">作業時間：未設定</option><option value="15">約15分</option><option value="30">約30分</option><option value="45">約45分</option><option value="60">約60分</option><option value="90">約90分</option><option value="120">約120分</option></select><input id="commandSecondary" maxlength="180" placeholder="余裕があれば1件（任意）"><select id="commandTab"><option value="home">今日の作業</option><option value="drafts">原稿管理</option><option value="activity">投稿・運用</option><option value="products">商品・分析</option><option value="results">実績</option></select></div><textarea id="commandReason" maxlength="800" style="min-height:70px" placeholder="優先する理由・確認事項（任意）"></textarea><div class="command-actions"><button type="button" id="saveCommand">司令塔方針を保存</button><button type="button" id="clearCommand" class="alt">手動方針を解除して自動提案へ戻す</button></div><p class="muted small" id="commandStatus" aria-live="polite"></p></div><div class="recommendation-stack" id="recommendationItems" aria-live="polite"></div><p class="recommendation-meta" id="recommendationBasis"></p></div><div class="card" id="proposalPanel"><h2>Muse提案（未承認） <span class="tag">自動連携</span></h2><p class="muted small">毎朝7時の提案がここに届きます。作業提案は「今日の方針」へ自動反映されます（手動の方針が登録されている日は上書きしません）。ROOM候補は採用すると商品台帳へ反映されます。</p><div class="row"><button type="button" id="refreshProposals" class="alt">提案を再読み込み</button></div><p class="muted small" id="proposalStatus" aria-live="polite">クラウドにログインすると提案を読み込みます。</p><div id="proposalDaily"></div><div id="proposalRoom"></div><h3>判断ログ</h3><div id="proposalLog"></div></div><div class="card" id="urlImportPanel"><h2>URLから記録追加 <span class="tag">貼り付け取り込み</span></h2><p class="muted small">投稿・商品のURLを貼ると、媒体を自動判定して投稿・運用記録に追加します。楽天ROOMのURLは商品台帳にも追加します（重複時は追加しません）。閲覧数などは未確認として保存されます。</p><div class="fields"><input id="uiUrl" placeholder="https://...（投稿・商品URL）"><input id="uiTitle" placeholder="タイトル（任意・空欄ならURLから生成）"><input type="date" id="uiDate"></div><div class="row"><button type="button" id="uiAdd">記録に追加</button></div><p class="muted small" id="uiStatus" aria-live="polite"></p></div><div class="card" id="reviewPanel"><h2>週次振り返り <span class="tag">過程指標</span></h2><p class="muted small">日曜の振り返り用です。管理画面で確認した数値を入力すると、1日あたり・投稿1本あたりと前回との差分を自動計算します。未確認の項目は空欄のままにしてください（0と区別されます）。</p><div class="fields"><label>開始日<input type="date" id="rvFrom"></label><label>終了日<input type="date" id="rvTo"></label></div><div class="fields"><input id="rvClicks" type="number" min="0" placeholder="楽天クリック数"><input id="rvPurchases" type="number" min="0" placeholder="楽天購入件数"><input id="rvReward" type="number" min="0" placeholder="楽天発生報酬（円）"><input id="rvConfirmed" type="number" min="0" placeholder="楽天確定報酬（円）"></div><div class="fields"><input id="rvA8Clicks" type="number" min="0" placeholder="A8クリック数"><input id="rvA8Conv" type="number" min="0" placeholder="A8発生件数"><input id="rvViews" type="number" min="0" placeholder="Threads閲覧数（期間内）"><input id="rvPosts" type="number" min="0" placeholder="Threads投稿数"></div><div class="fields"><input id="rvRoom" type="number" min="0" placeholder="ROOM登録数（累計）"><input id="rvRequests" type="number" min="0" placeholder="リクエスト受付件数"></div><textarea id="rvImprove" maxlength="1000" style="min-height:60px" placeholder="改善点（1〜2件に絞る）"></textarea><textarea id="rvNotes" maxlength="1000" style="min-height:60px" placeholder="判断メモ（型維持／見直し など）"></textarea><div class="row"><button type="button" id="saveReview">振り返りを保存</button><button type="button" id="seedReview" class="alt">11月実績を初期登録</button></div><p class="muted small" id="reviewStatus" aria-live="polite"></p><div id="reviewList"></div><h3>クリック推移（1日あたり）</h3><div id="clickChart"></div></div><div class="dashboard-stats"><div class="card"><div class="muted">未完了タスク</div><div class="stat" id="pending">0</div></div><div class="card"><div class="muted">登録済み原稿</div><div class="stat" id="draftCount">0</div></div><div class="card"><div class="muted">発生報酬（未確定）</div><div class="stat" id="homePendingRevenue">0円</div><div class="dashboard-summary">手入力の記録</div></div><div class="card"><div class="muted">確定報酬</div><div class="stat" id="homeConfirmedRevenue">0円</div><div class="dashboard-summary">手入力の記録</div></div></div><div class="card"><h2>プロジェクト</h2><div class="dashboard-projects"><button class="alt" data-go-tab="activity">Threads × 楽天ROOM　›</button><button class="alt" data-go-tab="drafts">note × X × ASP　›</button><button class="alt" data-go-tab="products">商品・分析　›</button><button class="alt" data-go-tab="results">実績　›</button></div></div><div class="card"><h2>今日の作業・タスク</h2><p class="muted small">最優先の1件から。余裕があればもう1件。期限やノルマは設けません。</p><div class="fields"><input id="taskTitle" placeholder="例：自動車保険noteを公開"><select id="taskProject"><option>note</option><option>Threads</option><option>楽天ROOM</option><option>X</option><option>ASP</option><option>定型リサーチ</option><option>出品作業</option><option>その他</option></select><button id="addTask">追加</button></div><div id="taskList"></div></div></section>
 <section id="drafts" class="hidden"><div class="card"><h2>原稿・投稿を登録</h2><div class="row"><input id="draftTitle" placeholder="タイトル"><select id="draftProject"><option>note</option><option>Threads</option><option>X</option><option>楽天ROOM</option><option>その他</option></select><select id="draftStatus"><option>下書き</option><option>確認待ち</option><option>公開準備完了</option><option>公開済み</option></select></div><p><textarea id="draftBody" placeholder="本文やメモを入力"></textarea></p><button id="addDraft">原稿を保存</button></div><div class="card"><h2>登録済み原稿</h2><div id="draftList"></div></div></section>
 <section id="results" class="hidden"><div class="grid"><div class="card"><div class="muted">発生報酬（未確定）</div><div class="stat" id="pendingRevenue">0円</div></div><div class="card"><div class="muted">確定報酬</div><div class="stat" id="confirmedRevenue">0円</div></div></div><div class="card"><h2>実績を記録（手入力）</h2><div class="row"><input type="date" id="resultDate"><select id="resultProject"><option>楽天アフィリエイト</option><option>ASP</option><option>note</option><option>eBay</option><option>その他</option></select><input type="number" id="resultAmount" min="0" step="1" placeholder="金額（円）"></div><div class="row" style="margin-top:8px"><select id="resultStatus"><option value="pending">発生報酬（未確定）</option><option value="confirmed">確定報酬</option><option value="other">その他・未分類</option></select><input id="resultMemo" placeholder="メモ：購入日・商品など"></div><div class="row" style="margin-top:8px"><select id="resultProduct"><option value="">関連商品：未確認・紐付けなし</option></select></div><p class="small muted">関連商品は根拠が確認できた場合のみ選択してください。推測で紐付けしません。</p><p class="small muted">同じ成果が確定したら、下の一覧で「確定に変更」を使ってください。二重登録は不要です。</p><button id="addResult">記録する</button></div><div class="card"><h2>実績一覧</h2><p class="muted">発生報酬と確定報酬を区別して集計します。旧データはメモを参考に分類し、判断できないものは未分類にします。</p><div id="resultList"></div></div></section>
@@ -376,8 +376,23 @@ function initUrlImport(){
     let productId=null;
     if(det.channel==='楽天ROOM'){
       const ex=(data.products||[]).find(p=>p.roomUrl===url||normName(p.name)===normName(title));
-      if(ex){productId=ex.id}
-      else{const np={id:uid(),name:title,url:'',roomUrl:url,room:'yes',memo:'URL貼り付けで追加'};data.products.unshift(np);productId=np.id}
+      if(ex){productId=ex.id;ex.room='yes';ex.roomUrl=url}
+      else{
+        const unreg=(data.products||[]).filter(x=>x.room!=='yes');
+        if(unreg.length){
+          st.innerHTML='商品台帳のどの商品ですか？ <select id="roomImportSelect">'+unreg.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('')+'<option value="">（新規商品として登録）</option></select> <button type="button" id="roomImportLink">この商品として記録</button>';
+          $('roomImportLink').onclick=()=>{
+            const sel=$('roomImportSelect').value;
+            let pr=sel?(data.products||[]).find(x=>x.id===sel):null;
+            if(!pr){pr={id:uid(),name:title,url:'',roomUrl:url,room:'yes',memo:'URL貼り付けで追加'};data.products.unshift(pr)}
+            else{pr.room='yes';pr.roomUrl=url}
+            data.activities.unshift({id:uid(),productId:pr.id,date:$('uiDate').value||todayLocal(),channel:det.channel,kind:det.kind,title:pr.name,url,views:null,likes:null,clicks:null,memo:'URL貼り付けで追加'});
+            save();st.textContent='ROOMの記録を追加しました。商品台帳「'+pr.name+'」に紐付けました。';$('uiUrl').value='';$('uiTitle').value='';renderAll();
+          };
+          return;
+        }
+        const np={id:uid(),name:title,url:'',roomUrl:url,room:'yes',memo:'URL貼り付けで追加'};data.products.unshift(np);productId=np.id;
+      }
     }
     data.activities.unshift({id:uid(),productId,date:$('uiDate').value||todayLocal(),channel:det.channel,kind:det.kind,title,url,views:null,likes:null,clicks:null,memo:'URL貼り付けで追加'});
     save();st.textContent=det.channel+'の記録を追加しました。';$('uiUrl').value='';$('uiTitle').value='';
@@ -462,7 +477,10 @@ async function loadProposals(){
     if(d.error) throw d.error;
     const r=await sb.from('ai_room_candidates').select('*').eq('user_id',user.id).in('approval_status',['pending','held']).order('recommendation_date',{ascending:false}).order('item_number',{ascending:true}).limit(30);
     if(r.error) throw r.error;
-    proposals.daily=d.data||[]; proposals.room=r.data||[];
+    const since=new Date(Date.now()-3*864e5).toISOString().slice(0,10);
+    const ra=await sb.from('ai_room_candidates').select('*').eq('user_id',user.id).eq('approval_status','approved').gte('recommendation_date',since).order('recommendation_date',{ascending:false}).order('item_number',{ascending:true}).limit(30);
+    if(ra.error) throw ra.error;
+    proposals.daily=d.data||[]; proposals.room=[...(r.data||[]),...(ra.data||[])];
     renderProposals();
     await autoApplyDaily();
     st.textContent='提案を読み込みました（作業提案 '+proposals.daily.length+'件／ROOM候補 '+proposals.room.length+'件）。';
@@ -482,16 +500,53 @@ function renderProposals(){
     (p.notes?'<div class="muted small">'+esc(p.notes)+'</div>':'')+
     '<div class="row"><button type="button" data-prop-daily="'+p.id+'" data-act="approved">採用（方針・タスクへ反映）</button><button type="button" class="alt" data-prop-daily="'+p.id+'" data-act="held">保留</button><button type="button" class="danger" data-prop-daily="'+p.id+'" data-act="rejected">見送り</button></div>'+
     '</div></div>').join('')):'<p class="muted">未判断の作業提案はありません。</p>';
-  rl.innerHTML=proposals.room.length?('<h3>楽天ROOM商品候補</h3>'+proposals.room.map(p=>
-    '<div class="item"><div class="grow"><strong>'+esc(p.recommendation_date)+' No.'+esc(p.item_number)+' '+esc(p.product_name||'')+'</strong> <span class="tag">'+esc(propStatusLabel(p.approval_status))+'</span>'+staleTag(p.recommendation_date)+
-    (p.collection_name?'<div class="muted small">コレクション：'+esc(p.collection_name)+(p.shop_name?'／'+esc(p.shop_name):'')+'</div>':'')+
-    (p.description?'<details><summary>紹介文を表示</summary><div class="muted" style="white-space:pre-wrap">'+esc(p.description)+'</div>'+(p.hashtags?'<div class="muted small">'+esc(p.hashtags)+'</div>':'')+'</details>':'')+
-    (p.product_url&&/^https:\/\//i.test(p.product_url)?'<div class="muted small"><a href="'+esc(p.product_url)+'" target="_blank" rel="noopener">商品ページを開く</a></div>':'')+
-    '<div class="row"><button type="button" data-prop-room="'+p.id+'" data-act="approved">採用（商品台帳へ追加）</button><button type="button" class="alt" data-prop-room="'+p.id+'" data-act="held">保留</button><button type="button" class="danger" data-prop-room="'+p.id+'" data-act="rejected">見送り</button></div>'+
-    '</div></div>').join('')):'<p class="muted">未判断のROOM候補はありません。</p>';
+  const roomCard=p=>{
+    const prod=(data.products||[]).find(x=>normName(x.name)===normName(p.product_name));
+    const done=prod&&prod.room==='yes'&&prod.roomUrl;
+    let h='<div class="item"><div class="grow"><strong>'+esc(p.recommendation_date)+' No.'+esc(p.item_number)+' '+esc(p.product_name||'')+'</strong> <span class="tag">'+esc(propStatusLabel(p.approval_status))+'</span>'+staleTag(p.recommendation_date);
+    if(p.collection_name) h+='<div class="muted small">コレクション：'+esc(p.collection_name)+(p.shop_name?'／'+esc(p.shop_name):'')+'</div>';
+    if(p.description) h+='<div class="muted" style="white-space:pre-wrap">'+esc(p.description)+'</div>';
+    if(p.hashtags) h+='<div class="muted small">'+esc(p.hashtags)+'</div>';
+    h+='<div class="row">';
+    if(p.description) h+='<button type="button" class="alt" data-copy-text="'+esc(p.description)+'">紹介文をコピー</button>';
+    if(p.hashtags) h+='<button type="button" class="alt" data-copy-text="'+esc(p.hashtags)+'">ハッシュタグをコピー</button>';
+    if(p.product_url&&/^https:\/\//i.test(p.product_url)) h+='<a class="btnlink" href="'+esc(p.product_url)+'" target="_blank" rel="noopener">商品ページを開く</a>';
+    h+='</div>';
+    if(p.approval_status==='approved'){
+      if(done) h+='<div class="muted small">ROOM登録済み：<a href="'+esc(prod.roomUrl)+'" target="_blank" rel="noopener">'+esc(prod.roomUrl)+'</a></div>';
+      else h+='<div class="row"><input type="url" placeholder="登録したROOM投稿URLを貼る" data-room-url-input="'+p.id+'" style="flex:1;min-width:200px"><button type="button" data-room-done="'+p.id+'">登録完了として記録</button></div>';
+    } else {
+      h+='<div class="row"><button type="button" data-prop-room="'+p.id+'" data-act="approved">採用（商品台帳へ追加）</button><button type="button" class="alt" data-prop-room="'+p.id+'" data-act="held">保留</button><button type="button" class="danger" data-prop-room="'+p.id+'" data-act="rejected">見送り</button></div>';
+    }
+    return h+'</div></div>';
+  };
+  rl.innerHTML=proposals.room.length?('<h3>楽天ROOM商品候補</h3>'+proposals.room.map(roomCard).join('')):'<p class="muted">未判断のROOM候補はありません。</p>';
   renderProposalLog();
   document.querySelectorAll('[data-prop-daily]').forEach(b=>b.onclick=()=>decideDaily(b.dataset.propDaily,b.dataset.act));
   document.querySelectorAll('[data-prop-room]').forEach(b=>b.onclick=()=>decideRoom(b.dataset.propRoom,b.dataset.act));
+  document.querySelectorAll('[data-copy-text]').forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copyText); b.textContent='コピーしました'; setTimeout(()=>renderProposals(),1200);}catch(e){ alert('コピーできませんでした'); } });
+  document.querySelectorAll('[data-room-done]').forEach(b=>b.onclick=()=>recordRoomDone(b.dataset.roomDone));
+}
+function recordRoomDone(id){
+  const p=proposals.room.find(x=>x.id===id); if(!p) return;
+  const st=$('proposalStatus');
+  const inp=document.querySelector('[data-room-url-input="'+id+'"]');
+  const url=(inp?inp.value:'').trim();
+  if(!/^https:\/\/room\.rakuten\.co\.jp\//i.test(url)){ st.textContent='ROOM投稿URL（https://room.rakuten.co.jp/…）を貼ってください。'; return; }
+  let prod=(data.products||[]).find(x=>normName(x.name)===normName(p.product_name));
+  if(!prod){
+    const memo=[p.description||'',p.hashtags||'',p.collection_name?'コレクション：'+p.collection_name:'',p.shop_name?'ショップ：'+p.shop_name:''].filter(Boolean).join('\n');
+    prod={id:uid(),name:p.product_name||'',url:/^https:\/\//i.test(p.product_url||'')?p.product_url:'',roomUrl:'',room:'no',memo};
+    data.products.unshift(prod);
+  }
+  prod.room='yes'; prod.roomUrl=url;
+  const exists=(data.activities||[]).some(a=>a.url===url);
+  if(!exists){
+    data.activities.unshift({id:uid(),channel:'楽天ROOM',type:'ROOM投稿',title:prod.name,url,date:todayLocal(),views:'',clicks:'',amount:'',confirmed:'',productId:prod.id,memo:'提案カードから登録完了を記録'});
+  }
+  save();
+  st.textContent='「'+prod.name+'」をROOM登録済みとして記録しました。';
+  renderProposals(); renderAll();
 }
 async function updateProposal(table,id,act){
   const {error}=await sb.from(table).update({approval_status:act,updated_at:new Date().toISOString()}).eq('id',id);
